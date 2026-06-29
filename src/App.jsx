@@ -30,7 +30,12 @@ function calculateWinner(squares, size) {
 
 function Square({ value, onClick }) {
   return (
-    <button className="square" onClick={onClick}>
+    <button
+      className="square"
+      onClick={onClick}
+      data-value={value ?? undefined}
+      data-filled={value ? true : undefined}
+    >
       {value}
     </button>
   );
@@ -94,7 +99,7 @@ export default function App() {
       <h1>Tic-Tac-Toe</h1>
 
       <div className="size-controls">
-        <label htmlFor="size-input">Board size</label>
+        <label>Board size</label>
         <div className="size-row">
           <button
             className="size-btn"
